@@ -14,9 +14,9 @@ Reviewed 28 November 2026. Source material: the [MyHealthfinder home page](https
 
 ## How the kit adapts it
 
-The preview shows a topic list, a source-oriented detail card, loading, error, and unavailable translation. The title examples are illustrative and are not results for any demographic. The subsequently supplied CSS identifies a purple, blue, and white palette; the kit applies that direction while retaining system typography. It deliberately keeps cards light in both host themes and adds the requested MyHealthfinder logo, with a text fallback. Brand assets and product identity must be reviewed separately before release.
+The preview shows a topic list, a source-oriented detail card, loading, error, and unavailable translation. The examples use illustrative topic titles. The initial kit used the supplied purple, blue, and white palette and kept the card surface light. The current kit uses Apps SDK UI tokens for both themes and keeps the MyHealthfinder-inspired accents and logo with its text fallback. Brand assets and product identity still need review before release.
 
-OpenAI's [UI guidance](https://developers.openai.com/plugins/concepts/ui-guidelines) recommends focused inline cards, no nested scrolling or deep navigation, up to two primary actions, system typography, and accessible contrast. The preview's local state switcher and back button are a review aid. In an actual conversation, a selection should trigger a new result card or host action. The host supplies app identity; the additional logo and fixed-light styling are included at the user's request and should be checked against current host and submission guidelines.
+OpenAI's UI guidance recommends focused inline cards, no nested scrolling or deep navigation, up to two primary actions, system typography, and accessible contrast. The preview's state switcher exercises local examples. The back button restores focus to the selected topic. Review the added logo alongside the host's own app identity before submission. [OpenAI UI guidance](https://developers.openai.com/plugins/concepts/ui-guidelines)
 
 ## Proposed orchestration
 
