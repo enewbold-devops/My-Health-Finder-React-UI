@@ -11,16 +11,16 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. `npm run build` checks and builds the preview. Import `src/components.jsx` and `src/kit.css` to reuse the card components. The surrounding showcase styles in `src/preview.css` are for review only and are not intended to be embedded in ChatGPT.
+Open the local URL printed by Vite. `npm run build` checks and builds the preview. To reuse the card components, import `src/kit.css` before rendering `src/components.jsx` and use the Tailwind 4 Vite plugin to compile the Apps SDK UI styles. `src/preview.css` styles the standalone showcase.
 
 ## Components
 
-- `TopicListCard`: a short list of `{ topicId, title }` objects, with `onSelect(topic)` and optional `onMore`, `loading`, `error`, and `onRetry` callbacks. Provide the next page only when the server returns a non-null `nextOffset`.
+- `TopicListCard`: a short list of `{ topicId, title }` objects, with `onSelect(topic)`, optional `onMore` and `onRetry` callbacks, and `loading` and `error` states. Existing topics stay visible during pagination and retry. Supply `onMore` when the server returns a non-null `nextOffset`.
 - `TopicDetailCard`: accepts `{ title, sourceUrl?, lastUpdated? }`, with optional `onAsk(topic)` and `onBack` callbacks. The source link appears only when a URL is supplied. Only supply a verified official URL returned by the server.
 - `UnavailableCard`: a localized unavailable state that does not switch languages automatically.
-- `StateCard`: loading and retryable error states for the English preview. `TopicListCard`, `TopicDetailCard`, and `UnavailableCard` accept `language="en"` or `"es"`; full production localization, including states, dates, screen-reader text, and error messages, remains to be completed.
+- `StateCard`: loading and retryable error states. All topic cards accept `language="en"` or `"es"` and set the card's language for assistive technology. Pass localized topics, date strings, and error text when supplying them from the application.
 
-The components are deliberately host-independent: handlers are supplied by the application. The preview's back, next, and ask actions demonstrate UI state only. In a real inline experience, select a topic to call or render a **new card**; avoid using one inline card as a multi-screen browser. Use fullscreen only if a more involved workflow needs it.
+The components receive event handlers from the application. The preview demonstrates topic selection, returning focus to the selected row, pagination, and retry with local sample data. The follow-up button previews the message that the host could send.
 
 ## Connect to the MCP tools
 
@@ -35,7 +35,7 @@ Do not add a questionnaire or claim an age/sex-specific result until an authorit
 
 ## Tokens and visual direction
 
-`src/kit.css` defines a fixed light card surface, dark text, and `color-scheme: light` independently of the host's dark mode and color variables. The supplied ODPHP stylesheet uses deep purple `#21175d`, blue `#2f6ae1`, and white; the kit uses those colors and a darker blue `#2b388f` for readable interactive text. The preview's dark-chat switch simulates a dark surrounding conversation; it does not change ChatGPT's settings. Host styles or forced-color accessibility settings can still affect rendering, so validate the integrated widget in both host themes. The original site uses Montserrat and Open Sans; the kit retains system typography for the embedded host.
+The kit uses Apps SDK UI controls and its surface, text, border, typography, and motion tokens, with MyHealthfinder-inspired purple accents. Set `data-theme="light"` or `data-theme="dark"` on the widget root or an ancestor. The standalone preview follows the system theme until its switch is used. Card actions stack when the card itself is narrow, and the preview skips motion when reduced motion is requested. See the [Apps SDK UI design system](https://openai.github.io/apps-sdk-ui/).
 
 Each card header requests the specified [MyHealthfinder logo](https://odphp.health.gov/themes/custom/healthfinder/images/MyHF.svg) and shows a text fallback if it cannot load. The deployed MCP UI resource must allow `https://odphp.health.gov` in its `resourceDomains` CSP, or bundle an appropriately licensed copy of the logo and update the path. Confirm branding and logo-use requirements before release; the kit is not an official ODPHP product. The user-supplied asset inventory also lists a white arrow, blue chevron, magnifier, globe, and assessment logo. These are recorded for future controls; none is required for the present card flows. See the [UI integration guide](https://developers.openai.com/plugins/build/chatgpt-ui#content-security-policy-csp).
 
